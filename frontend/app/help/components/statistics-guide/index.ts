@@ -1,0 +1,13 @@
+export * from './StatisticsGuide';
+export * from './descriptive';
+export * from './frequencies';
+export * from './crosstabs';
+export * from './explore';
+export * from './linear';
+export * from './univariate';
+export * from './k-means/KMeansClustering';
+export * from './compare-means';
+export * from './correlate';
+export * from './nonparametric-tests';
+// export * from './modeling';
+export * from './time-series'; 

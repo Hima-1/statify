@@ -1,0 +1,46 @@
+FROM node:18-alpine AS builder
+
+WORKDIR /app/backend
+
+# Copy package files first to leverage Docker cache
+COPY package.json ./
+
+# Install ALL dependencies (including dev) to build
+RUN npm install
+
+# Copy source code
+COPY tsconfig.json ./
+COPY server ./server
+
+# Build the application
+RUN npm run build
+
+# --- Production stage ---
+FROM node:18-alpine AS runner
+
+WORKDIR /app/backend
+
+ENV NODE_ENV=production
+
+# Copy package.json for production install
+COPY package.json ./
+
+# Install ONLY production dependencies
+RUN npm install --omit=dev
+
+# Copy build artifacts from builder
+COPY --from=builder /app/backend/dist ./dist
+
+# Create temp directory with correct permissions
+RUN mkdir -p ./temp && chown -R node:node ./temp
+
+# Healthcheck
+HEALTHCHECK CMD wget -qO- http://localhost:5000/ || exit 1
+
+# Run as non-root user
+USER node
+
+EXPOSE 5000
+
+# Start command
+CMD ["node", "dist/index.js"]

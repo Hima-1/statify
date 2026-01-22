@@ -1,13 +1,5 @@
 # Statify
 
-**Live Demo**: [https://statify.stis.ac.id/](https://statify.stis.ac.id/)
-
-## Student Identity
-**Name**: Himawan Wahid Ikhwansyah  
-**NIM**: 222112094  
-**Thesis Title**: Pengembangan Statify: Aplikasi Analisis Statistik Modul Manajemen Data dan Analisis Deskriptif  
-**Supervisor**: Farid Ridho, S.S.T., M.T.
-
 ## 🚀 Deployment Guide
 
 ### Prerequisites
